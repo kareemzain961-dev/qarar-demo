@@ -1,1 +1,25 @@
-
+{"fx_to_SAR":{"SAR":1,"USD":3.75,"EGP":0.077,"AED":1.021},
+ "unit_to_t":{"t":1,"kt":1000,"st":0.9072},
+ "products":[
+  {"id":"P16","name":"كهرباء 16 مم","bl":"pipes","price":6800,"cost":4900,"demand":150,"hrs":2.86,"resin":0.97,"energy":0.45,"cooling":3.2},
+  {"id":"P25","name":"كهرباء 25 مم","bl":"pipes","price":6400,"cost":4700,"demand":120,"hrs":2.0,"resin":0.97,"energy":0.40,"cooling":2.8},
+  {"id":"P50","name":"صرف 50 مم","bl":"pipes","price":5900,"cost":4500,"demand":150,"hrs":1.25,"resin":0.96,"energy":0.33,"cooling":2.2},
+  {"id":"P63","name":"ري 63 مم","bl":"pipes","price":6100,"cost":4300,"demand":100,"hrs":1.43,"resin":0.96,"energy":0.35,"cooling":2.4},
+  {"id":"F1","name":"فيلم تغليف","bl":"films","price":7400,"cost":5600,"demand":160,"hrs":1.8,"resin":0.98,"energy":0.60,"cooling":3.8},
+  {"id":"F2","name":"فيلم زراعي","bl":"films","price":6900,"cost":5300,"demand":140,"hrs":1.5,"resin":0.97,"energy":0.52,"cooling":3.3},
+  {"id":"F3","name":"رقائق صناعية","bl":"films","price":8100,"cost":6300,"demand":90,"hrs":2.4,"resin":0.99,"energy":0.70,"cooling":4.4}],
+ "tree":{"id":"G","name":"المجموعة","level":"group","caps":{"energy":300},"children":[
+  {"id":"BL1","name":"قطاع المواسير","level":"bl","bl":"pipes","caps":{"resin":420},"children":[
+    {"id":"A1","name":"المنطقة الوسطى","level":"area","caps":{"cooling":1300},"children":[
+      {"id":"PL1","name":"الرياض","level":"plant","cur":"SAR","unit":"t","cost_mult":1.0,"freight":0,"lines":[160,120],"no2":["P63"]},
+      {"id":"PL2","name":"القصيم","level":"plant","cur":"SAR","unit":"t","cost_mult":0.98,"freight":60,"lines":[100,80],"no2":["P63"]}]},
+    {"id":"A2","name":"المنطقة الغربية","level":"area","caps":{"cooling":1100},"children":[
+      {"id":"PL3","name":"جدة","level":"plant","cur":"SAR","unit":"t","cost_mult":1.06,"freight":180,"lines":[140,100],"no2":["P63"]},
+      {"id":"PL4","name":"ينبع","level":"plant","cur":"SAR","unit":"t","cost_mult":1.02,"freight":150,"lines":[100,100],"no2":[]}]}]},
+  {"id":"BL2","name":"قطاع الأفلام","level":"bl","bl":"films","caps":{"resin":330},"children":[
+    {"id":"A3","name":"المنطقة الشرقية","level":"area","caps":{"cooling":1000},"children":[
+      {"id":"PL5","name":"الدمام","level":"plant","cur":"SAR","unit":"t","cost_mult":0.97,"freight":150,"lines":[130,110],"no2":["F3"]},
+      {"id":"PL6","name":"الجبيل","level":"plant","cur":"SAR","unit":"t","cost_mult":0.95,"freight":120,"lines":[110,90],"no2":[]}]},
+    {"id":"A4","name":"المنطقة الدولية","level":"area","caps":{"cooling":900},"children":[
+      {"id":"PL7","name":"القاهرة","level":"plant","cur":"EGP","unit":"t","cost_mult":0.90,"freight":2300,"lines":[120,100],"no2":["F3"]},
+      {"id":"PL8","name":"هيوستن","level":"plant","cur":"USD","unit":"st","cost_mult":1.12,"freight":48,"lines":[110,100],"no2":[]}]}]}]}}
