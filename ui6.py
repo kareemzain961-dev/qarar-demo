@@ -166,8 +166,47 @@ def login():
         if r and check_password_hash(r[2],request.form.get("p","")):
             session["u"]=r[0];log(r[0],r[1],"تسجيل دخول","");return redirect("/")
         log(request.form.get("u","?")[:30],"-","محاولة دخول فاشلة","");msg="بيانات الدخول غير صحيحة"
-    demo="<br>".join("%s / %s (%s)"%(a,b,c) for a,b,c in [("admin","admin123","مدير"),("planner_all","plan123","مخطط المجموعة"),("planner_west","west123","مخطط المنطقة الغربية فقط"),("approver","appr123","معتمد"),("viewer","view123","مشاهد")])
-    return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>%s</style></head><body><div class="w" style="max-width:420px;margin-top:60px"><div class="card"><h2>qarar | تسجيل الدخول</h2><div class="warn">حسابات تجريبية فقط:<br>%s</div><div class="err" style="display:%s">%s</div><form method="post">مستخدم <input class="n" name="u"><br><br>كلمة المرور <input class="n" type="password" name="p"><br><br><button class="btn">دخول</button></form></div></div></body></html>'%(CSS,demo,"block" if msg else "none",msg)
+    demo="".join("<tr><td dir='ltr'>%s</td><td dir='ltr'>%s</td><td>%s</td></tr>"%(a,b,c) for a,b,c in [("admin","admin123","مدير"),("planner_all","plan123","مخطط المجموعة"),("planner_west","west123","مخطط المنطقة الغربية"),("approver","appr123","معتمد"),("viewer","view123","مشاهد")])
+    err='<div class="lerr">%s</div>'%msg if msg else ""
+    return LOGIN_HTML%(err,demo)
+LOGIN_HTML='''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>qarar | تسجيل الدخول</title><style>
+*{box-sizing:border-box}html,body{height:100%%;margin:0}
+body{font-family:'Noto Kufi Arabic',sans-serif;background:#0f1113;color:#e3e6e9;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden}
+.glow{position:absolute;border-radius:50%%;filter:blur(90px);opacity:.55}
+.g1{width:560px;height:560px;background:#0f6b58;top:-160px;left:-120px}.g2{width:520px;height:520px;background:#1c3f78;bottom:-180px;right:-100px}.g3{width:300px;height:300px;background:#6b3fa0;top:55%%;left:58%%;opacity:.25}
+.grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(circle at center,#000 20%%,transparent 75%%);mask-image:radial-gradient(circle at center,#000 20%%,transparent 75%%)}
+svg.sh{position:absolute;inset:0;width:100%%;height:100%%}
+.card{position:relative;z-index:2;width:400px;max-width:92vw;background:#181b1ee6;border:1px solid #2f353b;border-radius:18px;padding:30px 30px 22px;box-shadow:0 30px 80px #000a,0 0 0 1px #3dd6b522,0 0 60px #3dd6b514;backdrop-filter:blur(8px)}
+.logo{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:4px}.logo b{font-size:26px;color:#fff;letter-spacing:.5px}
+.sub{text-align:center;color:#8e99a3;font-size:12.5px;margin-bottom:22px}
+label{display:block;font-size:12px;color:#9aa5ae;margin:12px 0 5px}
+input{width:100%%;padding:11px 13px;border-radius:10px;border:1px solid #3a4148;background:#101215;color:#fff;font-family:inherit;font-size:14px;outline:0;text-align:right}
+input:focus{border-color:#3dd6b5;box-shadow:0 0 0 3px #3dd6b522}
+button{width:100%%;margin-top:20px;padding:12px;border:0;border-radius:10px;background:linear-gradient(135deg,#1f9d80,#2bb59a);color:#fff;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
+button:hover{filter:brightness(1.1)}
+.lerr{background:#3d2220;border:1px solid #8a3b34;color:#f3b4ad;padding:8px 12px;border-radius:9px;margin-bottom:6px;font-size:13px}
+.demo{margin-top:18px;border-top:1px solid #2c3035;padding-top:10px;font-size:11px;color:#7d8791}.demo summary{cursor:pointer;color:#9aa5ae}
+.demo table{width:100%%;border-collapse:collapse;margin-top:6px}.demo td{padding:2px 4px;text-align:right}
+.note{text-align:center;color:#6c7680;font-size:11px;margin-top:12px}
+</style></head><body>
+<div class="bg"><div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div><div class="grid"></div>
+<svg class="sh" viewBox="0 0 1400 800" preserveAspectRatio="xMidYMid slice" fill="none">
+<defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3dd6b5"/><stop offset="1" stop-color="#2f7fd0"/></linearGradient><linearGradient id="b" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#a357c9"/><stop offset="1" stop-color="#3dd6b5"/></linearGradient></defs>
+<g stroke="url(#a)" stroke-width="1.6" opacity=".75"><polygon points="190,150 260,110 330,150 330,230 260,270 190,230"/><polygon points="215,165 260,140 305,165 305,215 260,240 215,215" opacity=".6"/><circle cx="260" cy="190" r="150" opacity=".25"/><circle cx="260" cy="190" r="230" opacity=".15"/></g>
+<g stroke="url(#b)" stroke-width="1.6" opacity=".7"><polygon points="1090,520 1180,468 1270,520 1270,624 1180,676 1090,624"/><polygon points="1120,538 1180,503 1240,538 1240,606 1180,641 1120,606" opacity=".6"/><circle cx="1180" cy="572" r="190" opacity=".22"/><circle cx="1180" cy="572" r="290" opacity=".12"/></g>
+<g stroke="#ffffff22" stroke-width="1.2"><path d="M0 640 L360 640 L430 710 L700 710"/><path d="M1400 160 L1060 160 L990 90 L820 90"/><path d="M120 420 L120 520 L200 600"/><path d="M1290 330 L1290 250 L1210 170"/></g>
+<g fill="#3dd6b5" opacity=".85"><circle cx="700" cy="710" r="4"/><circle cx="820" cy="90" r="4"/><circle cx="200" cy="600" r="4"/><circle cx="1210" cy="170" r="4"/></g>
+<g fill="url(#a)" opacity=".28"><rect x="1010" y="70" width="70" height="70" rx="12" transform="rotate(18 1045 105)"/><rect x="300" y="590" width="54" height="54" rx="10" transform="rotate(-14 327 617)"/></g>
+<g stroke="#e8573d" stroke-width="2" opacity=".6"><path d="M470 80 l24 -14 l24 14 l0 28 l-24 14 l-24 -14 z"/></g>
+</svg></div>
+<form class="card" method="post"><div class="logo"><svg width="30" height="30" viewBox="0 0 30 30"><polygon points="15,2 27,9 27,21 15,28 3,21 3,9" fill="none" stroke="#3dd6b5" stroke-width="2"/><polygon points="15,9 21,12.5 21,17.5 15,21 9,17.5 9,12.5" fill="#3dd6b5"/></svg><b>qarar</b></div>
+<div class="sub">مساعد القرار للمؤسسات | تسجيل الدخول</div>%s
+<label for="u">اسم المستخدم</label><input id="u" name="u" autocomplete="username" autofocus>
+<label for="p">كلمة المرور</label><input id="p" name="p" type="password" autocomplete="current-password">
+<button>دخول</button>
+<details class="demo"><summary>حسابات تجريبية (نسخة ديمو)</summary><table>%s</table></details>
+<div class="note">بيانات وهمية. لا SSO ولا HTTPS في هذه النسخة التجريبية.</div></form></body></html>'''
 @app.get("/logout")
 def logout():
     session.clear();return redirect("/login")
@@ -712,4 +751,4 @@ def ssave():
     log(u["u"],u["role"],"تعديل مصادر البيانات","");return redirect("/findings")
 
 if __name__=="__main__":
-    threading.Thread(target=lambda:mock.run(port=VER_PORT),daemon=True).start();time.sleep(1);app.run(host="0.0.0.0",port=int(os.environ.get("PORT","8775")),threaded=True)
+    threading.Thread(target=lambda:mock.run(port=VER_PORT),daemon=True).start();time.sleep(1);app.run(host="0.0.0.0",port=int(os.environ.get("PORT",8775)),threaded=True)
