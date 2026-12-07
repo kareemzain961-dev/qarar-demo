@@ -152,7 +152,7 @@ def page(body,on,msg="",user=None):
                 _c=dq.counts(dq.run(*[kv("hier")[0],kv("src")[0],kv("w")[0],kv("dq")[0]]));bd='<span class="nb" style="background:#c27d18">%d</span>'%(_c["warn"]+_c["block"]) if _c["warn"]+_c["block"] else ""
             nav+='<a class="%s" href="%s">%s%s</a>'%("on" if p==on else "",p,t,bd)
     m='<div class="err">%s</div>'%msg if msg else ""
-    return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>%s</style></head><body><aside><div class="logo">qarar<small>مساعد القرار للمؤسسات (v6)</small></div>%s</aside><main><header><b>%s</b><span>%s <span class="badge">%s</span> <a href="/logout">خروج</a></span></header><div class="w"><div class="warn">نسخة تجريبية ببيانات وهمية. محرك التحقق نسخة وهمية بدل compute() الحقيقي.</div>%s%s</div></main></body></html>'%(CSS,nav,TITLES.get(on,""),H.escape(u["name"]) if u else "",ROLE_AR[u["role"]] if u else "",m,body)
+    return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>qarar</title><style>%s</style></head><body><div class="ov" onclick="document.body.classList.remove(&quot;mo&quot;)"></div><aside><div class="logo">qarar<small>مساعد القرار للمؤسسات (v6)</small></div>%s</aside><main><header><button class="mb" onclick="document.body.classList.toggle(&quot;mo&quot;)" aria-label="القائمة">&#9776;</button><b>%s</b><span>%s <span class="badge">%s</span> <a href="/logout">خروج</a></span></header><div class="w"><div class="warn">نسخة تجريبية ببيانات وهمية. محرك التحقق نسخة وهمية بدل compute() الحقيقي.</div>%s%s</div></main><script>if(location.search.indexOf("menu=1")>-1)document.body.classList.add("mo")</script></body></html>'%(CSS,nav,TITLES.get(on,""),H.escape(u["name"]) if u else "",ROLE_AR[u["role"]] if u else "",m,body)
 def need():
     u=cur()
     return u
@@ -710,7 +710,7 @@ def findings():
         elif f["opts"]: form='<div class="mono">القرار لصاحب الصلاحية</div>'
         return '<div style="border-top:1px solid #343a40;padding:8px 0"><span class="badge %s">%s</span> <span class="badge" style="background:#2f7fd0">%s</span> <b>%s</b> <span class="mono">%s</span><div style="margin-top:4px;color:#c4cbd1">%s</div>%s</div>'%(sevc,lab,f["layer"],H.escape(f["title"]),H.escape(f["src"]),H.escape(f["detail"]),form)
     main_=[f for f in fs if f["sev"] in("block","warn")];infos=[f for f in fs if f["sev"]=="info"]
-    body='<div class="two" style="grid-template-columns:300px 1fr"><div class="card"><h2>طبقات التحقق</h2><table>%s</table><p style="font-size:12px;color:#9aa5ae">كل طبقة تُحسب من الفحوص: حاجب يمنع الحل، وتحذير مفتوح يظهر في كل مكان لحد ما يُحسم بقرار مسجل.</p></div><div><div class="card"><h2>تحذيرات وحواجز (%d)</h2>%s</div><div class="card"><h2>الافتراضات والقرارات (%d)</h2>%s</div></div></div>'%(lt,len(main_),"".join(card(f) for f in main_) or "<p>لا يوجد</p>",len(infos),"".join(card(f) for f in infos) or "<p>لا يوجد</p>")
+    body='<div class="two" style="grid-template-columns:300px 1fr"><div class="card"><h2>طبقات التحقق</h2><table class="sm">%s</table><p style="font-size:12px;color:#9aa5ae">كل طبقة تُحسب من الفحوص: حاجب يمنع الحل، وتحذير مفتوح يظهر في كل مكان لحد ما يُحسم بقرار مسجل.</p></div><div><div class="card"><h2>تحذيرات وحواجز (%d)</h2>%s</div><div class="card"><h2>الافتراضات والقرارات (%d)</h2>%s</div></div></div>'%(lt,len(main_),"".join(card(f) for f in main_) or "<p>لا يوجد</p>",len(infos),"".join(card(f) for f in infos) or "<p>لا يوجد</p>")
     r=solve(0);eff='<div class="card">تأثير الحالة الحالية على الحل: الأساس %s</div>'%("%s ريال/شهر (%s)"%(f0(r["profit"]),"مؤكد" if r.get("verified") else "غير مؤكد") if "plants" in r else H.escape(r["status"]))
     return page(top+eff+body,"/findings")
 @app.post("/findings/resolve")
@@ -749,6 +749,12 @@ def ssave():
     except Exception as e: log(u["u"],u["role"],"ملف مصادر مرفوض",str(e)[:100]);return page("<div class='card'>مرفوض</div>","/sources","الملف مرفوض: "+H.escape(str(e)[:150]))
     if int(request.form.get("ver",0))!=sv or not kvset("src",j,sv): return page("<div class='card'>تعارض نسخ</div>","/sources","تعارض نسخ")
     log(u["u"],u["role"],"تعديل مصادر البيانات","");return redirect("/findings")
+
+if os.environ.get("QARAR_DEMO_QS"):
+    @app.get("/_m")
+    def _mobile_frame():
+        p=request.args.get("p","/");w=int(request.args.get("w",390));hh=int(request.args.get("h",844));sep="&" if "?" in p else "?"
+        return '<body style="margin:0;background:#444"><iframe id=f src="%s%sas=%s" style="width:%dpx;height:%dpx;border:0;background:#fff"></iframe><pre id=res style="color:#fff;margin:0"></pre><script>document.getElementById("f").onload=function(){setTimeout(function(){var d=document.getElementById("f").contentDocument.documentElement;document.getElementById("res").textContent="SW="+d.scrollWidth+" CW="+d.clientWidth},300)}</script></body>'%(H.escape(p),sep,request.args.get("as","admin"),w,hh)
 
 if __name__=="__main__":
     threading.Thread(target=lambda:mock.run(port=VER_PORT),daemon=True).start();time.sleep(1);app.run(host="0.0.0.0",port=int(os.environ.get("PORT",8775)),threaded=True)
